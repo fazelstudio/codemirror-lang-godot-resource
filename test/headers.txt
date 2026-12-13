@@ -1,0 +1,71 @@
+# scene header with load_steps, format and uid
+
+[gd_scene load_steps=4 format=3 uid="uid://cecaux1sm7mo0"]
+
+==>
+
+File(
+  Preamble,
+  SectionBlock(
+    Section(
+      SectionTag,
+      Attribute(AttributeKey,Value(Number)),
+      Attribute(AttributeKey,Value(Number)),
+      Attribute(AttributeKey,Value(String)))))
+
+# resource header and resource section
+
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://b1yqk3m2x0d8u"]
+
+[resource]
+default_font_size = 16
+
+==>
+
+File(
+  Preamble,
+  SectionBlock(
+    Section(
+      SectionTag,
+      Attribute(AttributeKey,Value(String)),
+      Attribute(AttributeKey,Value(Number)),
+      Attribute(AttributeKey,Value(Number)),
+      Attribute(AttributeKey,Value(String)))),
+  SectionBlock(
+    Section(SectionTag),
+    Entry(EntryKey(PropertyKey),Value(Number))))
+
+# external and internal resource headers
+
+[ext_resource type="Script" path="res://player.gd" id="1_abc"]
+[ext_resource type="Texture2D" uid="uid://ccbm14ebjmpy1" path="res://gradient.tres" id="2_eorut"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fdxgg"]
+radius = 1.0
+height = 3.0
+
+==>
+
+File(
+  Preamble,
+  SectionBlock(
+    Section(
+      SectionTag,
+      Attribute(AttributeKey,Value(String)),
+      Attribute(AttributeKey,Value(String)),
+      Attribute(AttributeKey,Value(String)))),
+  SectionBlock(
+    Section(
+      SectionTag,
+      Attribute(AttributeKey,Value(String)),
+      Attribute(AttributeKey,Value(String)),
+      Attribute(AttributeKey,Value(String)),
+      Attribute(AttributeKey,Value(String)))),
+  SectionBlock(
+    Section(
+      SectionTag,
+      Attribute(AttributeKey,Value(String)),
+      Attribute(AttributeKey,Value(String))),
+    Entry(EntryKey(PropertyKey),Value(Number)),
+    Entry(EntryKey(PropertyKey),Value(Number))))
+

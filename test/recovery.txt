@@ -1,0 +1,37 @@
+# incomplete array value only breaks its own section
+
+[node name="Broken"]
+bad = [1, 2
+
+[node name="Next"]
+works = true
+
+==>
+
+File(
+  Preamble,
+  SectionBlock(...),
+  SectionBlock(
+    Section(SectionTag,Attribute(AttributeKey,Value(String))),
+    Entry(EntryKey(PropertyKey),Value(True))))
+
+# stray closing brace recovers inside the section
+
+[node name="Broken"]
+bad = }
+still_fine = 1
+
+[node name="Next"]
+works = true
+
+==>
+
+File(
+  Preamble,
+  SectionBlock(
+    Section(SectionTag,Attribute(AttributeKey,Value(String))),
+    Entry(EntryKey(PropertyKey),Value(Dictionary(...))),
+    Entry(EntryKey(PropertyKey),Value(Number))),
+  SectionBlock(
+    Section(SectionTag,Attribute(AttributeKey,Value(String))),
+    Entry(EntryKey(PropertyKey),Value(True))))

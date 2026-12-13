@@ -1,0 +1,125 @@
+# nested and typed arrays
+
+[resource]
+grid = [[0, 1], [2, 3]]
+typed = Array[String](["a", "b"])
+typed_resources = Array[ExtResource("1_x")]([])
+empty = []
+trailing = [1, 2,]
+
+==>
+
+File(
+  Preamble,
+  SectionBlock(
+    Section(SectionTag),
+    Entry(
+      EntryKey(PropertyKey),
+      Value(
+        Array(
+          Value(Array(Value(Number),Value(Number))),
+          Value(Array(Value(Number),Value(Number)))))),
+    Entry(
+      EntryKey(PropertyKey),
+      Value(
+        TypedArray(
+          ArrayTag,
+          TypeRef(TypeName),
+          Array(Value(String),Value(String))))),
+    Entry(
+      EntryKey(PropertyKey),
+      Value(
+        TypedArray(
+          ArrayTag,
+          TypeRef(ExtResource(ExtResourceTag,String)),
+          Array))),
+    Entry(EntryKey(PropertyKey),Value(Array)),
+    Entry(
+      EntryKey(PropertyKey),
+      Value(Array(Value(Number),Value(Number))))))
+
+# single line, multi-line and nested dictionaries
+
+[resource]
+point = { "x": 1, "y": 2 }
+nested = {
+"size": Vector2(1, 1),
+"children": [
+{ "name": "a" },
+{ "name": "b" }
+]
+}
+typed = Dictionary[String, int]({ "a": 1 })
+
+==>
+
+File(
+  Preamble,
+  SectionBlock(
+    Section(SectionTag),
+    Entry(
+      EntryKey(PropertyKey),
+      Value(
+        Dictionary(
+          DictEntry(Value(String),Value(Number)),
+          DictEntry(Value(String),Value(Number))))),
+    Entry(
+      EntryKey(PropertyKey),
+      Value(
+        Dictionary(
+          DictEntry(
+            Value(String),
+            Value(
+              Constructor(TypeName,Value(Number),Value(Number)))),
+          DictEntry(
+            Value(String),
+            Value(
+              Array(
+                Value(
+                  Dictionary(DictEntry(Value(String),Value(String)))),
+                Value(
+                  Dictionary(DictEntry(Value(String),Value(String)))))))))),
+    Entry(
+      EntryKey(PropertyKey),
+      Value(
+        TypedDictionary(
+          DictionaryTag,
+          TypeRef(TypeName),
+          TypeRef(TypeName),
+          Dictionary(DictEntry(Value(String),Value(Number))))))))
+
+# Object with input event properties
+
+[input]
+
+ui_accept={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"keycode":4194309,"script":null)
+]
+}
+
+==>
+
+File(
+  Preamble,
+  SectionBlock(
+    Section(SectionTag),
+    Entry(
+      EntryKey(PropertyKey),
+      Value(
+        Dictionary(
+          DictEntry(Value(String),Value(Number)),
+          DictEntry(
+            Value(String),
+            Value(
+              Array(
+                Value(
+                  ObjectValue(
+                    ObjectTag,
+                    TypeName,
+                    ObjectProperty(String,Value(False)),
+                    ObjectProperty(String,Value(String)),
+                    ObjectProperty(String,Value(Number)),
+                    ObjectProperty(String,Value(Number)),
+                    ObjectProperty(String,Value(Null))))))))))))
+

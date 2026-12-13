@@ -1,0 +1,84 @@
+# root node, child node with groups, instanced node with index
+
+[node name="Player" type="CharacterBody2D"]
+speed = 400
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_x")
+
+[node name="Enemies" type="Node" parent="." groups=["enemies", "damageable"]]
+
+[node name="Coin" parent="." instance=ExtResource("2_y") index="3"]
+
+==>
+
+File(
+  Preamble,
+  SectionBlock(
+    Section(
+      SectionTag,
+      Attribute(AttributeKey,Value(String)),
+      Attribute(AttributeKey,Value(String))),
+    Entry(EntryKey(PropertyKey),Value(Number))),
+  SectionBlock(
+    Section(
+      SectionTag,
+      Attribute(AttributeKey,Value(String)),
+      Attribute(AttributeKey,Value(String)),
+      Attribute(AttributeKey,Value(String))),
+    Entry(
+      EntryKey(PropertyKey),
+      Value(ExtResource(ExtResourceTag,String)))),
+  SectionBlock(
+    Section(
+      SectionTag,
+      Attribute(AttributeKey,Value(String)),
+      Attribute(AttributeKey,Value(String)),
+      Attribute(AttributeKey,Value(String)),
+      Attribute(
+        AttributeKey,
+        Value(Array(Value(String),Value(String)))))),
+  SectionBlock(
+    Section(
+      SectionTag,
+      Attribute(AttributeKey,Value(String)),
+      Attribute(AttributeKey,Value(String)),
+      Attribute(
+        AttributeKey,
+        Value(ExtResource(ExtResourceTag,String))),
+      Attribute(AttributeKey,Value(String)))))
+
+# connection with flags and binds, editable section
+
+[connection signal="pressed" from="Button" to="." method="_on_pressed" flags=3 binds=[0, 1]]
+[connection signal="body_entered" from="Area" to="." method="_on_body_entered" unbinds=1]
+[editable path="Player"]
+
+==>
+
+File(
+  Preamble,
+  SectionBlock(
+    Section(
+      SectionTag,
+      Attribute(AttributeKey,Value(String)),
+      Attribute(AttributeKey,Value(String)),
+      Attribute(AttributeKey,Value(String)),
+      Attribute(AttributeKey,Value(String)),
+      Attribute(AttributeKey,Value(Number)),
+      Attribute(
+        AttributeKey,
+        Value(Array(Value(Number),Value(Number)))))),
+  SectionBlock(
+    Section(
+      SectionTag,
+      Attribute(AttributeKey,Value(String)),
+      Attribute(AttributeKey,Value(String)),
+      Attribute(AttributeKey,Value(String)),
+      Attribute(AttributeKey,Value(String)),
+      Attribute(AttributeKey,Value(Number)))),
+  SectionBlock(
+    Section(
+      SectionTag,
+      Attribute(AttributeKey,Value(String)))))
+

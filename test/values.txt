@@ -1,0 +1,215 @@
+# null, booleans and numeric forms
+
+[resource]
+a = null
+b = true
+c = false
+d = -42
+e = 1.5
+f = 1e-05
+g = -0.5
+h = inf
+i = -inf
+j = nan
+k = #ff0000
+
+==>
+
+File(
+  Preamble,
+  SectionBlock(
+    Section(SectionTag),
+    Entry(EntryKey(PropertyKey),Value(Null)),
+    Entry(EntryKey(PropertyKey),Value(True)),
+    Entry(EntryKey(PropertyKey),Value(False)),
+    Entry(EntryKey(PropertyKey),Value(Number)),
+    Entry(EntryKey(PropertyKey),Value(Number)),
+    Entry(EntryKey(PropertyKey),Value(Number)),
+    Entry(EntryKey(PropertyKey),Value(Number)),
+    Entry(EntryKey(PropertyKey),Value(Atom)),
+    Entry(EntryKey(PropertyKey),Value(Atom)),
+    Entry(EntryKey(PropertyKey),Value(Atom)),
+    Entry(
+      EntryKey(PropertyKey),
+      Value(ColorLiteral))))
+
+# escaped string and multi-line string
+
+[sub_resource type="Animation" id="Animation_1"]
+resource_name = "walk \"fast\" \n second line"
+script/source = "extends Node
+
+func _ready():
+	print(\"hi\")
+"
+
+==>
+
+File(
+  Preamble,
+  SectionBlock(
+    Section(
+      SectionTag,
+      Attribute(AttributeKey,Value(String)),
+      Attribute(AttributeKey,Value(String))),
+    Entry(EntryKey(PropertyKey),Value(String)),
+    Entry(EntryKey(PropertyKey),Value(String))))
+
+# string name and node path
+
+[node name="AnimationPlayer" type="AnimationPlayer"]
+animation = &"walk"
+root_node = NodePath("..")
+track_path = NodePath("Sprite:position.x")
+
+==>
+
+File(
+  Preamble,
+  SectionBlock(
+    Section(
+      SectionTag,
+      Attribute(AttributeKey,Value(String)),
+      Attribute(AttributeKey,Value(String))),
+    Entry(EntryKey(PropertyKey),Value(StringName)),
+    Entry(
+      EntryKey(PropertyKey),
+      Value(Constructor(TypeName,Value(String)))),
+    Entry(
+      EntryKey(PropertyKey),
+      Value(Constructor(TypeName,Value(String))))))
+
+# vector, color and transform constructors
+
+[node name="Marker" type="Marker3D"]
+position = Vector3(1.5, -2, 0.25)
+rotation = Quaternion(0, 0.707107, 0, 0.707107)
+scale = Vector3(1, 1, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2, 3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(1, 0.639216, 0.309804, 1)
+uv1_scale = Vector3(1, 1, 1)
+
+==>
+
+File(
+  Preamble,
+  SectionBlock(
+    Section(
+      SectionTag,
+      Attribute(AttributeKey,Value(String)),
+      Attribute(AttributeKey,Value(String))),
+    Entry(
+      EntryKey(PropertyKey),
+      Value(
+        Constructor(
+          TypeName,
+          Value(Number),
+          Value(Number),
+          Value(Number)))),
+    Entry(
+      EntryKey(PropertyKey),
+      Value(
+        Constructor(
+          TypeName,
+          Value(Number),
+          Value(Number),
+          Value(Number),
+          Value(Number)))),
+    Entry(
+      EntryKey(PropertyKey),
+      Value(
+        Constructor(
+          TypeName,
+          Value(Number),
+          Value(Number),
+          Value(Number)))),
+    Entry(
+      EntryKey(PropertyKey),
+      Value(
+        Constructor(
+          TypeName,
+          Value(Number),
+          Value(Number),
+          Value(Number),
+          Value(Number),
+          Value(Number),
+          Value(Number),
+          Value(Number),
+          Value(Number),
+          Value(Number),
+          Value(Number),
+          Value(Number),
+          Value(Number))))),
+  SectionBlock(
+    Section(
+      SectionTag,
+      Attribute(AttributeKey,Value(String)),
+      Attribute(AttributeKey,Value(String))),
+    Entry(
+      EntryKey(PropertyKey),
+      Value(
+        Constructor(
+          TypeName,
+          Value(Number),
+          Value(Number),
+          Value(Number),
+          Value(Number)))),
+    Entry(
+      EntryKey(PropertyKey),
+      Value(
+        Constructor(
+          TypeName,
+          Value(Number),
+          Value(Number),
+          Value(Number))))))
+
+# packed arrays including base64 byte array
+
+[resource]
+names = PackedStringArray("a", "b")
+bytes = PackedByteArray("SGVsbG8=")
+indices = PackedInt32Array(1, 2, 3)
+weights = PackedFloat32Array(0.5, 1.0)
+points = PackedVector2Array(Vector2(0, 0), Vector2(1, 1))
+empty = PackedStringArray()
+
+==>
+
+File(
+  Preamble,
+  SectionBlock(
+    Section(SectionTag),
+    Entry(
+      EntryKey(PropertyKey),
+      Value(
+        Constructor(TypeName,Value(String),Value(String)))),
+    Entry(
+      EntryKey(PropertyKey),
+      Value(Constructor(TypeName,Value(String)))),
+    Entry(
+      EntryKey(PropertyKey),
+      Value(
+        Constructor(
+          TypeName,
+          Value(Number),
+          Value(Number),
+          Value(Number)))),
+    Entry(
+      EntryKey(PropertyKey),
+      Value(
+        Constructor(TypeName,Value(Number),Value(Number)))),
+    Entry(
+      EntryKey(PropertyKey),
+      Value(
+        Constructor(
+          TypeName,
+          Value(
+            Constructor(TypeName,Value(Number),Value(Number))),
+          Value(
+            Constructor(TypeName,Value(Number),Value(Number)))))),
+    Entry(
+      EntryKey(PropertyKey),
+      Value(Constructor(TypeName)))))
+

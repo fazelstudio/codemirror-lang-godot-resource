@@ -1,0 +1,119 @@
+// Lezer grammar for the Godot 4.x text resource format.
+// Covers .tscn, .escn, .tres, project.godot, .cfg, .import and .gdextension.
+//
+// Syntax reference: Godot 4.8-stable
+//  - core/variant/variant_parser.cpp (tokenizer + Variant text syntax)
+//  - scene/resources/resource_format_text.cpp (section headers, entries)
+//  - docs.godotengine.org/en/stable/engine_details/file_formats/tscn.html
+
+// Entries may appear before the first section (config_version=5 in
+// project.godot). They live in their own node so that the grammar stays
+// unambiguous: after a section header, entries always belong to that section.
+@top File { Preamble SectionBlock* }
+
+Preamble { Entry* }
+
+// One resource/node/config section plus everything that belongs to it.
+// A node for this rule is what makes big .tscn files foldable.
+SectionBlock { Section Entry* }
+
+// Header: [tag attribute=value attribute=value ...]
+Section { "[" SectionTag Attribute* "]" }
+
+Attribute { AttributeKey "=" Value }
+
+// A `key = value` line. Keys may be quoted when they contain
+// characters that cannot appear bare (see String::property_name_encode).
+Entry { EntryKey "=" Value }
+
+EntryKey { PropertyKey | String }
+
+Value {
+  True | False | Null | Number | Atom | String | StringName | ColorLiteral |
+  Constructor | ObjectValue | Array | Dictionary |
+  TypedArray | TypedDictionary | ExtResource | SubResource | ResourceRef |
+  EmptyValue
+}
+
+// ExtResource("1_abc") / SubResource("Material_1") / Resource("res://x.tres")
+ExtResource { ExtResourceTag "(" String ")" }
+SubResource { SubResourceTag "(" String ")" }
+ResourceRef { ResourceTag "(" String ("," String)? ")" }
+
+// Object(InputEventKey, "key": value, ...)
+ObjectValue { ObjectTag "(" TypeName ("," ObjectProperty)* ")" }
+ObjectProperty { String ":" Value }
+
+// Array[String](["a", "b"]) / Array[ExtResource("1_x")]([...])
+TypedArray { ArrayTag "[" TypeRef "]" "(" Array ")" }
+TypedDictionary { DictionaryTag "[" TypeRef "," TypeRef "]" "(" Dictionary ")" }
+
+TypeRef { TypeName | ExtResource | SubResource | ResourceRef }
+
+// Vector2(1, 2), Color(...), PackedStringArray(...), NodePath("..."), RID(1)
+Constructor { TypeName "(" (Value ("," Value)* ","?)? ")" }
+
+Array { "[" (Value ("," Value)* ","?)? "]" }
+Dictionary { "{" (DictEntry ("," DictEntry)* ","?)? "}" }
+DictEntry { Value ":" Value }
+
+@external tokens recoveryTokens from "./tokens.js" { EmptyValue }
+@external tokens stringTokens from "./tokens.js" { String, StringName }
+
+@tokens {
+  space { $[ \t\n\r]+ }
+
+  // Godot only supports line comments, introduced by a semicolon.
+  Comment { ";" ![\n]* }
+
+  // -?digits(.digits)?([eE][+-]?digits)?
+  Number { "-"? @digit+ ("." @digit*)? ($[eE] ("+" | "-")? @digit+)? }
+
+  // inf, -inf, inf_neg (Godot 3 compatibility) and nan.
+  Atom { "-inf" | "inf_neg" | "inf" | "nan" }
+
+  // Raw HTML-style color literal, e.g. #ff0000 (TK_COLOR in variant_parser).
+  ColorLiteral { "#" $[0-9a-fA-F]+ }
+
+  True { "true" }
+  False { "false" }
+  Null { "null" | "nil" }
+
+  // Unquoted property keys: anything the engine writes without quotes
+  // (letters, digits, '_', '/', '.', ':', ...). Quotes, '=', ';', '[' and ']'
+  // are not allowed bare; whitespace ends the key.
+  PropertyKey { $[\u{21}\u{23}-\u{3a}\u{3c}\u{3e}-\u{5a}\u{5c}\u{5e}-\u{7e}]+ }
+
+  AttributeKey { $[A-Za-z_] $[A-Za-z0-9_]* }
+  SectionTag { $[A-Za-z_] $[A-Za-z0-9_.:-]* }
+  TypeName { $[A-Za-z_] $[A-Za-z0-9_]* }
+
+  ObjectTag { "Object" }
+  ArrayTag { "Array" }
+  DictionaryTag { "Dictionary" }
+  ExtResourceTag { "ExtResource" }
+  SubResourceTag { "SubResource" }
+  ResourceTag { "Resource" }
+
+  // Keyword tokens win over the generic type name when the text is identical.
+  @precedence {
+    True,
+    False,
+    Null,
+    Atom,
+    ColorLiteral,
+    ObjectTag,
+    ArrayTag,
+    DictionaryTag,
+    ExtResourceTag,
+    SubResourceTag,
+    ResourceTag,
+    TypeName
+  }
+}
+
+@skip { space | Comment }
+
+@detectDelim
+
+@external propSource godotResourceHighlighting from "./highlight.js"

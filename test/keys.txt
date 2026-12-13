@@ -1,0 +1,59 @@
+# nested slash keys, dotted keys and array index keys
+
+[node name="Skeleton" type="Skeleton3D"]
+bones/0/name = "root"
+bones/0/position = Vector3(0, 0, 0)
+bones/1/rotation = Quaternion(0, 0, 0, 1)
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+surface_material_override/0 = SubResource("Material_1")
+metadata/_edit_group_ = true
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+
+==>
+
+File(
+  Preamble,
+  SectionBlock(
+    Section(
+      SectionTag,
+      Attribute(AttributeKey,Value(String)),
+      Attribute(AttributeKey,Value(String))),
+    Entry(EntryKey(PropertyKey),Value(String)),
+    Entry(
+      EntryKey(PropertyKey),
+      Value(
+        Constructor(
+          TypeName,
+          Value(Number),
+          Value(Number),
+          Value(Number)))),
+    Entry(
+      EntryKey(PropertyKey),
+      Value(
+        Constructor(
+          TypeName,
+          Value(Number),
+          Value(Number),
+          Value(Number),
+          Value(Number))))),
+  SectionBlock(
+    Section(
+      SectionTag,
+      Attribute(AttributeKey,Value(String)),
+      Attribute(AttributeKey,Value(String)),
+      Attribute(AttributeKey,Value(String))),
+    Entry(
+      EntryKey(PropertyKey),
+      Value(SubResource(SubResourceTag,String))),
+    Entry(EntryKey(PropertyKey),Value(True)),
+    Entry(
+      EntryKey(PropertyKey),
+      Value(
+        Constructor(
+          TypeName,
+          Value(Number),
+          Value(Number),
+          Value(Number),
+          Value(Number))))))
+

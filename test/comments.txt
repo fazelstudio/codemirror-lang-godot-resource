@@ -1,0 +1,40 @@
+# comments at the start, between entries and at the end of a line
+
+; leading comment
+; second line
+
+[application]
+config/name="My Game" ; trailing comment
+; comment between entries
+run/main_scene="res://main.tscn"
+
+==>
+
+File(
+  Comment,
+  Comment,
+  Preamble,
+  SectionBlock(
+    Section(SectionTag),
+    Entry(EntryKey(PropertyKey),Value(String)),
+    Comment,
+    Comment,
+    Entry(EntryKey(PropertyKey),Value(String))))
+
+# empty file
+
+
+
+==>
+
+File(Preamble)
+
+# file with only comments
+
+; just a comment
+; and another
+
+==>
+
+File(Comment,Comment,Preamble)
+
