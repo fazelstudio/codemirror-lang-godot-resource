@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "description": "Godot scene, resource, and project config (.tscn, .tres, project.godot) support for the CodeMirror code editor",
   "license": "MIT",
-  "author": "Fazel Studio",
+  "author": "Zulfazli (Fazelllyyy)",
   "homepage": "https://github.com/fazelstudio/codemirror-lang-godot-resource#readme",
   "repository": {
     "type": "git",
